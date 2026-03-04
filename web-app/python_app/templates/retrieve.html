@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Database Retrieval with Search</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 10px;
+        }
+        .search-form {
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: #f0f0f0;
+            border-radius: 5px;
+        }
+        .search-form input {
+            padding: 8px;
+            width: 300px;
+            font-size: 14px;
+        }
+        .search-form button {
+            padding: 8px 15px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .search-form button:hover {
+            background-color: #0056b3;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-top: 20px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+        th {
+            background-color: #007bff;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        tr:hover {
+            background-color: #f0f0f0;
+        }
+        .message {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Recherche d'Employés avec Département</h1>
+        
+        <div class="search-form">
+            <form method="get">
+                <input type="text" name="search" placeholder="Rechercher par prénom (Firstname)" value="{{ search_query }}">
+                <button type="submit">Chercher</button>
+                {% if search_query %}
+                    <a href="/example-4-retrieve-from-db"><button type="button">Réinitialiser</button></a>
+                {% endif %}
+            </form>
+        </div>
+
+        {% if msg %}
+            <div class="message">
+                {{ msg|safe }}
+            </div>
+        {% endif %}
+
+        <table>
+            <tr>
+                <th>ID Employé</th>
+                <th>Prénom</th>
+                <th>Nom</th>
+                <th>Département</th>
+            </tr>
+            {% for emp_id, fname, lname, dname in employees %}
+                <tr>
+                    <td>{{ emp_id }}</td>
+                    <td>{{ fname }}</td>
+                    <td>{{ lname }}</td>
+                    <td>{{ dname }}</td>
+                </tr>
+            {% endfor %}
+        </table>
+
+        {% if not employees and not search_query %}
+            <p style="color: orange; margin-top: 20px;">Aucun employé trouvé dans la base de données.</p>
+        {% endif %}
+    </div>
+</body>
+</html>

@@ -1,0 +1,5 @@
+EMP_ID,FNAME,LNAME,BDATE,ADDRESS,SALARY,DEPT_NO
+1,Christophe,Debruyne,,,, 1
+2,Victor,Debruyne-Sieuw,,,, 2
+3,Gaston,Sieuw-Debruyne,,,, 2
+4,Bettina,Sieuw-Debruyne,,,, 2
