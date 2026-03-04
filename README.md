@@ -1,110 +1,77 @@
-# Docker MySQL + phpMyAdmin + Flask Application
+# Docker MySQL + phpMyAdmin + Application Flask
 
-A complete Docker-based educational stack featuring MySQL, phpMyAdmin, and a Python Flask web application with interactive examples for learning database concepts.
+Une pile pédagogique complète basée sur Docker, comprenant MySQL, phpMyAdmin et une application web Python Flask avec des exemples interactifs pour apprendre les concepts des bases de données.
 
-## Quick Start
+## Démarrage rapide
 
 ```bash
 docker-compose up --build
 ```
 
-Then access:
-- **Flask App**: http://localhost:5000
-- **phpMyAdmin**: http://localhost:8080 (root / example)
-
-## Project Structure
-
-```
-.
-├── docker-compose.yml          # Container orchestration
-├── .gitignore                  # Git ignore rules
-├── README.md
-├── dump/                       # Database initialization scripts
-│   └── dump.sql               # SQL schema and data
-└── web-app/                   # Flask application
-    ├── Dockerfile
-    ├── requirements.txt
-    ├── .dockerignore
-    └── python_app/
-        ├── __init__.py        # App factory
-        ├── __main__.py        # Entry point
-        ├── templates/         # Jinja2 templates
-        │   ├── index.html
-        │   ├── basic.html
-        │   ├── loop.html
-        │   ├── form.html
-        │   ├── retrieve.html
-        │   └── departments.html
-        └── routes/            # Flask blueprints
-            ├── __init__.py
-            ├── main.py                              # Landing page
-            ├── example_1_basic_html.py             # Static HTML
-            ├── example_2_dynamic_html.py           # Loops & templating
-            ├── example_3_form_handling.py          # Form POST handling
-            ├── example_4_retrieve_from_db.py       # JOIN queries & LIKE search
-            └── example_5_transaction_mgmt.py       # Transactions & rollback
-```
+Puis accédez à :
+- **Application Flask** : http://localhost (port 80)
+- **phpMyAdmin** : http://localhost:8080 (root / example)
 
 ## Services
 
-### MySQL Database
-- **Image**: mysql:8.0
-- **Port**: 3306
-- **Credentials**: root / example
-- **Database**: testdb (user / password)
-- **Initialization**: Scripts in `dump/` folder auto-execute on first run
+### Base de données MySQL
+- **Image** : mysql:8.0
+- **Port** : 3306
+- **Identifiants** : root / example
+- **Base de données** : testdb (utilisateur / mot de passe)
+- **Initialisation** : Les scripts du dossier `dump/` s'exécutent automatiquement au premier démarrage
 
 ### phpMyAdmin
-- **Port**: 8080
-- **Access**: http://localhost:8080
-- Manage your MySQL database via web interface
+- **Port** : 8080
+- **Accès** : http://localhost:8080
+- Gérez votre base de données MySQL via l'interface web
 
-### Flask Web Application
-- **Port**: 5000
-- **Runtime**: Python 3.11
-- **Framework**: Flask
-- **Database Driver**: pymysql + cryptography
+### Application Flask
+- **Port** : 80
+- **Runtime** : Python 3.11
+- **Framework** : Flask
+- **Pilote de base de données** : pymysql + cryptography
 
-## Educational Examples
+## Exemples pédagogiques
 
-The Flask application includes 5 progressive examples:
+L'application Flask comprend 5 exemples progressifs :
 
-### Example 1: Basic HTML
-- **Route**: `/example-1-basic-html`
-- **Concept**: Static HTML rendering
+### Exemple 1 : HTML basique
+- **Route** : `/example-1-basic-html`
+- **Concept** : Rendu HTML statique
 
-### Example 2: Dynamic HTML
-- **Route**: `/example-2-dynamic-html`
-- **Concept**: Jinja2 templating with loops
+### Exemple 2 : HTML dynamique
+- **Route** : `/example-2-dynamic-html`
+- **Concept** : Modèles Jinja2 avec boucles
 
-### Example 3: Form Handling
-- **Route**: `/example-3-form-handling`
-- **Concept**: POST form processing, data extraction
+### Exemple 3 : Traitement de formulaires
+- **Route** : `/example-3-form-handling`
+- **Concept** : Traitement des formulaires POST, extraction de données
 
-### Example 4: Database Retrieval with JOIN
-- **Route**: `/example-4-retrieve-from-db`
-- **Concepts**: 
-  - SQL JOIN (employee + department)
-  - LIKE search with WHERE clause
-  - Query parameters (GET)
+### Exemple 4 : Récupération de données avec JOIN
+- **Route** : `/example-4-retrieve-from-db`
+- **Concepts** : 
+  - Jointure SQL (employé + département)
+  - Recherche LIKE avec clause WHERE
+  - Paramètres de requête (GET)
 
-### Example 5: Transaction Management
-- **Route**: `/example-5-transaction-mgmt`
-- **Concepts**:
-  - Database transactions
-  - COMMIT on success
-  - ROLLBACK on failure
-  - Atomic operations
+### Exemple 5 : Gestion des transactions
+- **Route** : `/example-5-transaction-mgmt`
+- **Concepts** :
+  - Transactions de base de données
+  - COMMIT en cas de succès
+  - ROLLBACK en cas d'échec
+  - Opérations atomiques
 
-## Database Schema
+## Schéma de la base de données
 
-Pre-loaded tables:
+Tables pré-chargées :
 - **department** (DNO, DNAME, MGR_ID, MGR_START)
 - **employee** (EMP_ID, FNAME, LNAME, BDATE, ADDRESS, SALARY, DEPT_NO)
 
-## Adding New Examples
+## Ajouter de nouveaux exemples
 
-1. Create a new route file in `web-app/python_app/routes/example_X_*.py`:
+1. Créez un nouveau fichier de route dans `web-app/python_app/routes/example_X_*.py` :
    ```python
    from flask import Blueprint, render_template
    
@@ -115,40 +82,41 @@ Pre-loaded tables:
        return render_template('example_x.html')
    ```
 
-2. Create corresponding template in `web-app/python_app/templates/example_x.html`
+2. Créez le modèle correspondant dans `web-app/python_app/templates/example_x.html`
 
-3. Register blueprint in `web-app/python_app/routes/__init__.py`:
+3. Enregistrez le blueprint dans `web-app/python_app/routes/__init__.py` :
    ```python
    from . import example_x_name
-   # ... in register_blueprints():
+   # ... dans register_blueprints():
    app.register_blueprint(example_x_name.bp)
    ```
 
-4. Rebuild and restart:
+4. Reconstruisez et redémarrez :
    ```bash
    docker-compose up --build
    ```
 
-## Troubleshooting
+## Dépannage
 
-**"Table doesn't exist" error:**
-- Ensure `dump/dump.sql` has `USE testdb;` as first statement
-- Run `docker-compose down -v && docker-compose up --build`
+**Erreur "Table doesn't exist":**
+- Assurez-vous que `dump/dump.sql` a `USE testdb;` comme première instruction
+- Exécutez `docker-compose down -v && docker-compose up --build`
 
-**Port already in use:**
-- Change ports in `docker-compose.yml`
-- Example: `"3307:3306"` for MySQL, `"8081:80"` for phpMyAdmin
+**Port déjà utilisé:**
+- Modifiez les ports dans `docker-compose.yml`
+- Exemple : `"3307:3306"` pour MySQL, `"8081:80"` pour phpMyAdmin
 
-**Database not initialized:**
-- Check logs: `docker-compose logs db`
-- Verify `dump/` folder files are present
+**Base de données non initialisée:**
+- Vérifiez les logs : `docker-compose logs db`
+- Vérifiez que les fichiers du dossier `dump/` sont présents
 
-## Requirements
+## Prérequis
 
 - Docker & Docker Compose
-- No local Python needed (fully containerized)
+- Aucun Python local requis (entièrement containerisé)
 
-## License
+---
 
-Educational project
+## À propos
 
+Ce projet a été généré avec **Claude** comme port Flask du modèle PHP original disponible sur [docker-lamp](https://github.com/chrdebru/docker-lamp). Il conserve la même structure pédagogique et les mêmes concepts d'enseignement, adaptés à l'écosystème Python et Flask.
